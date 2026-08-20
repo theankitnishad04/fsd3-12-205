@@ -2,7 +2,7 @@ import { EventEmitter } from "events";
 
 class DomClass extends EventEmitter {
     addEventListener(eventName, callback) {
-        this.on(eventName, callback);
+        this.on(eventName,callback);
     }
 
     removeEventListener(eventName, callback) {

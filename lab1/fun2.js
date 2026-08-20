@@ -9,7 +9,7 @@ const f3 = () => {
 };
 function main() {
     console.log("main");
-   // setTimeout(f1,1000);
+   setTimeout(f1,0);
    //setInterval(f1,1000);
    setImmediate(f2);
     f3();
