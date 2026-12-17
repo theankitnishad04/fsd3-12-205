@@ -2,7 +2,7 @@
 
 ## step
  step1 : create project folder 
- step2 : create two folder (frontend,backend) in root (lab5)
+ step2 :  create two folder (frontend,backend) in root (lab5)
  step3 : open terminal and reach to backend by
 
  ```
