@@ -3,7 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 const app=express();
 
-const filename=fileURLToPath(import.meta.url)
+const  filename=fileURLToPath(import.meta.url)
 const dirname=path.dirname(filename)
 
 app.get("/",(req,res)=>{
