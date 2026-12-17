@@ -1,8 +1,10 @@
- import {writeFile,appendFile} from "fs/promises";
-// await writeFile("hello.text","JS is easy as per the knowledge");
+import {writeFile,appendFile,readFile} from "fs/promises";
 
-await appendFile ("hello.text","\nFS is much easy than others 😊");
-
-const content = await readFile("hello.text","utf-8");
+// await writeFile("hello.txt", "js is eassy");
+let name="Amarjeet kushwaha";
+// await appendFile("hello.txt" , `\n fs is eassy just like js`);
+// await appendFile("hello.txt" , `\n my name is ${name}`);
+// await writeFile("hello.txt" , `\n my name is ${name}`); 
+await appendFile("hello.txt" , "\n fs is eassy just like js 😎 ");
+const content = await readFile("hello.txt","utf-8");
 console.log(content);
-

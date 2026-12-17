@@ -1,11 +1,9 @@
-import {EventEmitter} from "events";
-
+import { EventEmitter } from "events";
 const form = new EventEmitter();
-form.on("submit",(uname,passward) => {
-    console.log(`📩form submitted✅`);
-    console.log(`👤user name: ${uname}`);
-    console.log(`🔑user password: ${passward}`);
+form.on("submit",(uname,password)=>{
+    console.log("form submitted");
+    console.log(`user name: ${uname}`);
+    console.log(`user password: ${password}`);
 
 });
-
-form.emit ("submit","ankit@nishad.com","5426423897");
+form.emit("submit","amar@anb.com","654867576");

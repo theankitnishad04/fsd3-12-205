@@ -1,42 +1,37 @@
- import {EventEmitter} from 'node:events';
+import { EventEmitter } from "node:events";
 
-
-const login = (name) => {
-    console.log (`${name} logged in`);
+const login=(name)=>{
+    console.log(`${name} logged in `);
 };
-
-const start =() => {
-    console.log("System Starts");
+const start=()=>{
+    console.log("system starts");
 };
-
-const working = (name) => {
-     console.log (`${name} add items to cart`);
+const working=(name)=>{
+    console.log(`${name} add item to cart`);
 };
-
-const checkout = (name) => {
+const checkout=(name)=>{
     console.log(`${name} logged out`);
-
 };
-
-
+const syscheck=()=>{
+    console.log(`${name} sorry your system is sutdown`);
+}
 const task = new EventEmitter();
-task.once("greeting", start);
-task.on("greeting",login)
-task.on ("greeting",working);
-task.on ("greeting", checkout);
-
+// one execute hoga 
+task.once("greeting",start);
+// mutiple time execute hoga
+task.on("greeting",login);
+task.on("greeting",working);
+task.on("greeting",checkout);
 task.once("exit",() => {
-    console.log("shutting down")
+    console.log("system shutdown ");
+
 });
 
-
-task.emit("greeting","Ankit Nishad");
-task.emit ("greeting","RK");
-
+task.emit("greeting","Amarjeet kushwaha");
+task.emit("greeting","aman chaurashiya");
 task.off("greeting",working);
-
-task.emit ("greeting","Mohan");
-
-task.emit("exit","manager");
+task.emit("greeting","aman yadav");
+task.emit("exit","aman yadav");
 
 
+// login("amarjeet kushwaha");

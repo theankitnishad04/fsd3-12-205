@@ -1,19 +1,18 @@
-//WRITE A FUNCTION TO TAKE ANY DIGITS (0-9) AND RETURN ITS IN WORDS (0-ONE:5-FIVE)
-
-const toWords = (digit)=> {
-    const words = [ "Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"]
-    return words [digit];
+const fun1 = () => {
+  console.log("This is fun1");
+};
+const fun2 = () => {
+    console.log("the fun 2");
+};
+const fun3 = () => {
+    console.log("the fun 3");
+};
+function main(){
+    console.log("main");
+    setTimeout(fun1,0);
+    // setInterval(fun1,1000);
+    setImmediate(fun2);
+    process.nextTick(fun3);
+    console.log("end");
 }
-console.log(toWords(5));
-
-
-//Front end
-
-// flash
-// vue 
-// angular
-// CSSMatrixComponent(HTML,css(bootstrap,Tailwind ),js)
-
-// Back End
-
-// nodejs ,spring boot ,fast api ,django ,php 
+main();

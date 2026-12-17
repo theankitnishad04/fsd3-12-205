@@ -1,49 +1,35 @@
 import { EventEmitter } from "events";
 
 class DomClass extends EventEmitter {
-    addEventListener(eventName, callback) {
-        this.on(eventName,callback);
-    }
+  addEventListener(eventName, callback) {
+    this.on(eventName, callback);
+  }
+  removeEventListener(eventName, callback) {
+    this.off(eventName, callback);
+  }
 
-    removeEventListener(eventName, callback) {
-        this.off(eventName, callback);
-    }
-
-    dispatchEvent(eventName, eventData = {}) {
-        const event = {
-            type: eventName,
-            timestamp: new Date(),
-            ...eventData,
-        };
-
-        this.emit(eventName, event);
-    }
+  dispatchEvent(eventName, eventData = {}) {
+    const event = {
+      type: eventName,
+      timespam: new Date(),
+      ...eventData,
+    };
+    this.emit(eventName, event);
+  }
 }
 
 const button = new DomClass();
 
 const handleClick = (event) => {
-    console.log("Button Clicked!");
-    console.log(`Type: ${event.type}`);
-    console.log(`Target: ${event.target}`);
-    console.log(`Timestamp: ${event.timestamp}`);
+  console.log(`Button clicked type: ${event.type} at ${event.timespam}`);
 };
 
 button.addEventListener("click", handleClick);
-
 button.dispatchEvent("click", {
-    target: "submitBtn",
+  target: "submitBtn",
 });
 
 button.removeEventListener("click", handleClick);
-
-console.log("Listener Removed!");
-
 button.dispatchEvent("click", {
-    target: "submitBtn",
-});
-button.removeEventListener("click",handleClick);
-button.dispatchEvent("click",{
-    target: "resetBtn",
-
+  target: "resetBtn",
 });

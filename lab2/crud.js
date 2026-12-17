@@ -4,18 +4,15 @@ import { readFile, writeFile } from "fs/promises";
 
 const FILE = "product.json";
 
-// Read cart from file
 const getCart = async () => {
   const data = await readFile(FILE, "utf-8");
   return JSON.parse(data);
 };
 
-// Save cart to file
 const saveCart = async (myCart) => {
   await writeFile(FILE, JSON.stringify(myCart, null, 2));
 };
 
-// Add product
 const addToCart = async (product) => {
   const myCart = await getCart();
   const isFound = myCart.find((item) => item.id === product.id);
@@ -25,70 +22,66 @@ const addToCart = async (product) => {
     myCart.push(product);
   }
   await saveCart(myCart);
-  console.log(`✅ Product added/updated with id ${product.id}`);
+  console.log(`product added/updated with id ${product.id} into cart`);
 };
 
-// Show cart
 const showCart = async () => {
   const data = await getCart();
+  let total=data.reduce((t,item)=> t+(item.qty*item.price),0);
+//   for(let i=0;i<data.length;i++){
+//     total+=data[i].qty*data[i].price;
+//   }
   console.table(data);
-  const total = data.reduce((t, item) => t + item.qty * item.price, 0);
-  console.log("💰 You have to pay: Rs.", total);
+  console.log("total price: ",total);
 };
 
-// Remove product
-const removeFromCart = async (pid) => {
-  const data = await getCart();
-  const count = data.length;
-  const newData = data.filter((item) => item.id !== pid);
-  const newCount = newData.length;
-
-  if (count === newCount) {
-    console.log(`❌ Product with id ${pid} not found`);
-  } else {
-    await saveCart(newData);
-    console.log(`🗑️ Product with id ${pid} deleted successfully`);
-  }
+const removeFromCart=async(pid)=>{
+    const data = await getCart();
+    let count=data.length;
+    const newData=data.filter((item)=> item.id!==pid);
+    const newCount=newData.length;
+    if(count==newData){
+        console.log("pid not found");
+    }
+    else{
+        await saveCart(newData);
+        console.log(`product id ${pid} deleted successfully`);
+    }
 };
 
-// Update product quantity
-const updateCart = async (pid, newQty) => {
-  const data = await getCart();
-  const product = data.find((item) => item.id === pid);
+const updateCart=async(pid,value)=>{
+    const data = await getCart();
+    const isFound=data.find((item)=> item.id===pid);
+    if(isFound){
+        isFound.qty+=value;
+        await saveCart(data);
+        console.log(`product id ${pid} updated successfully`);
+    }
+    else{
+        console.log("pid not found");
+    }
+}
 
-  if (!product) {
-    console.log(`❌ Product with id ${pid} not found`);
-    return;
-  }
-
-  product.qty = newQty;
-  await saveCart(data);
-  console.log(`🔄 Quantity updated for product id ${pid}`);
-};
-
-// Main menu
 const main = async () => {
   let choice;
   const cin = readline.createInterface({ input: stdin, output: stdout });
-
   do {
-    console.log("\nWelcome to Flipkart 🤸");
+    console.log("Welcome to Flipkart 🤸");
     console.log("1.......... Show cart");
     console.log("2.......... Add Product");
     console.log("3.......... Remove Product");
     console.log("4.......... Update Quantity");
     console.log("5.......... Checkout");
-
-    choice = await cin.question("Enter your choice: ");
-
+    choice = await cin.question("Enter your choice:");
     switch (Number(choice)) {
       case 1:
         await showCart();
         break;
-
       case 2:
-        let data = await cin.question("Enter id,name,price,qty: ");
-        const [id, name, price, qty] = data.split(",").map((item) => item.trim());
+        let data = await cin.question("Enter id,name,price,qty:");
+        const [id, name, price, qty] = data
+          .split(",")
+          .map((item) => item.trim());
         const product = {
           id: Number(id),
           name,
@@ -96,28 +89,24 @@ const main = async () => {
           qty: Number(qty),
         };
         await addToCart(product);
-        break;
 
+        break;
       case 3:
-        let pid = await cin.question("Enter product id to remove: ");
+        let pid = await cin.question("enter product id to remove");
         await removeFromCart(Number(pid));
         break;
-
       case 4:
-        let upid = await cin.question("Enter product id to update: ");
-        let newQty = await cin.question("Enter new quantity: ");
-        await updateCart(Number(upid), Number(newQty));
+        let pidd = await cin.question("enter product id to update");
+        let value = await cin.question("enter new quantity");
+        await updateCart(Number(pidd), Number(value));
         break;
-
       case 5:
-        console.log("👋 See you later!");
+        console.log("See you later");
         break;
-
       default:
-        console.log("🛑 Invalid choice! Try again.");
+        console.log("Invalid choice! try again 🛑");
     }
   } while (choice != 5);
-
   cin.close();
 };
 

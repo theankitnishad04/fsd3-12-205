@@ -45,11 +45,13 @@ orderSystem.on("error", (err) => {
 // --- Simulate placing an order ---
 orderSystem.placeOrder({
   id: "ORD1001",
-  customerName: "Dhanesh Kumar",
-  email: "dhanesh@example.com",
+  customerName: "Amarjeet Kushwaha",
+  email: "amarjeet@gmail.com",
   items: [
     { name: "Wireless Mouse", qty: 1 },
     { name: "Mechanical Keyboard", qty: 1 },
+     { name: "Lenvo YOGA ", qty: 1 },
+      { name: "speaker", qty: 1 },
   ],
-  total: 2499,
+  total: 5399,
 });

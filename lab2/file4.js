@@ -1,10 +1,8 @@
 
-
-import { mkdir } from "fs/promises";
-
-await mkdir ("upload/resume", { recursive: true});
-await mkdir ("/upload/images");
-
-//Remove directory
-
+import {mkdir,rm} from "fs/promises";
+ 
+// await mkdir("uploads/resume",{recursive: true});
+// // create single directory
+// await mkdir("uploads/images");
+// remove directory
 await rm("uploads",{recursive: true});

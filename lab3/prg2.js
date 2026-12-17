@@ -1,8 +1,10 @@
 import http from "http"
-
-const server = http.createServer((req, res) => {
+const server=http.createServer((req,res)=>{
     console.log("Server hit by client");
-    res.write("<h1>Hello Client</h1>");  // h2 kaam nhi kr rha hai
-    res.end();
+    // res.write("<h1>Hello Client</h1>");
+    res.end("<h1>Hello Client</h1>");
 });
-server.listen(4444, () => console.log("Server is running..."));
+server.listen(444,()=>{
+    console.log("Server is running...");
+})
+// amazon.com
