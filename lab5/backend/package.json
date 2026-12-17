@@ -7,7 +7,7 @@
     "start": "node app.js",
     "dev": "nodemon prg4.js"
   },
-  "keywords": [],
+  " keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
