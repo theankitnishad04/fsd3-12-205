@@ -6,7 +6,7 @@ const app = express();
 // Get all products
 app.get("/api/products", (req, res) => {
 
-    let sortedProducts = products.map(({ description, reviews, ...rest }) => rest);
+     let sortedProducts = products.map(({ description, reviews, ...rest }) => rest);
 
     res.status(200).json({
         count: sortedProducts.length,
