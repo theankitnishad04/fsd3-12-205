@@ -7,7 +7,7 @@ export const peope = [
   },
   {
     id: 2,
-    name: "Priya Patel",
+     name: "Priya Patel",
     email: "priya.patel@example.com",
     bio: "UI/UX designer focused on creating intuitive digital experiences and accessible design systems.",
   },
